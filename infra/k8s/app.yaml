@@ -69,18 +69,18 @@ spec:
             - name: data
               mountPath: /app/data
           startupProbe:
-            httpGet: {path: /api/config, port: http}
+            httpGet: { path: /api/config, port: http }
             periodSeconds: 5
             failureThreshold: 30
           readinessProbe:
-            httpGet: {path: /api/config, port: http}
+            httpGet: { path: /api/config, port: http }
             periodSeconds: 10
           livenessProbe:
-            httpGet: {path: /api/config, port: http}
+            httpGet: { path: /api/config, port: http }
             periodSeconds: 20
           resources:
-            requests: {cpu: 100m, memory: 128Mi}
-            limits: {cpu: "1", memory: 512Mi}
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -137,22 +137,22 @@ spec:
             - secretRef:
                 name: screech-livekit
           ports:
-            - {name: signal, containerPort: 7880, protocol: TCP}
-            - {name: ice-tcp, containerPort: 7881, protocol: TCP}
-            - {name: ice-udp, containerPort: 7882, protocol: UDP}
+            - { name: signal, containerPort: 7880, protocol: TCP }
+            - { name: ice-tcp, containerPort: 7881, protocol: TCP }
+            - { name: ice-udp, containerPort: 7882, protocol: UDP }
           startupProbe:
-            httpGet: {path: /, port: signal}
+            httpGet: { path: /, port: signal }
             periodSeconds: 5
             failureThreshold: 30
           readinessProbe:
-            httpGet: {path: /, port: signal}
+            httpGet: { path: /, port: signal }
             periodSeconds: 10
           livenessProbe:
-            httpGet: {path: /, port: signal}
+            httpGet: { path: /, port: signal }
             periodSeconds: 20
           resources:
-            requests: {cpu: 250m, memory: 256Mi}
-            limits: {cpu: "1", memory: 1Gi}
+            requests: { cpu: 250m, memory: 256Mi }
+            limits: { cpu: "1", memory: 1Gi }
 ---
 apiVersion: v1
 kind: Service
